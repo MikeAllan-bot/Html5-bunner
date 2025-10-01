@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Scraping & Data Extraction Specialist - Code</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #0f172a;
+        }
+        .banner {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .code-editor {
+            position: absolute;
+            width: 400px;
+            height: 340px;
+            background: #1a1a2e;
+            border-radius: 8px;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+        }
+        .editor-header {
+            height: 36px;
+            background: #16213e;
+            display: flex;
+            align-items: center;
+            padding: 0 12px;
+            justify-content: space-between;
+            border-bottom: 1px solid #2a2a4a;
+        }
+        .editor-title {
+            color: #8b8ba7;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+        }
+        .editor-actions {
+            display: flex;
+            gap: 8px;
+        }
+        .editor-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+        .dot-red {
+            background: #ff5f57;
+        }
+        .dot-yellow {
+            background: #febc2e;
+        }
+        .dot-green {
+            background: #28c840;
+        }
+        .editor-content {
+            padding: 15px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 13px;
+            color: #e2e8f0;
+            height: calc(100% - 36px);
+            overflow-y: auto;
+            position: relative;
+        }
+        .code-line {
+            display: flex;
+            margin-bottom: 3px;
+            line-height: 1.5;
+        }
+        .line-number {
+            color: #64748b;
+            text-align: right;
+            padding-right: 10px;
+            user-select: none;
+            min-width: 30px;
+        }
+        .cursor {
+            position: absolute;
+            width: 2px;
+            height: 18px;
+            background: #60a5fa;
+            animation: blink 1s infinite;
+        }
+        .keyword {
+            color: #c792ea;
+        }
+        .function {
+            color: #82aaff;
+        }
+        .string {
+            color: #c3e88d;
+        }
+        .comment {
+            color: #676e95;
+            font-style: italic;
+        }
+        .operator {
+            color: #89ddff;
+        }
+        .variable {
+            color: #f78c6c;
+        }
+        .decorator {
+            color: #ffcb6b;
+        }
+        .method {
+            color: #82aaff;
+        }
+        .title-section {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            z-index: 20;
+        }
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+        }
+        .skill-tags {
+            position: absolute;
+            left: 40px;
+            bottom: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            width: 500px;
+            gap: 8px;
+            z-index: 20;
+        }
+        .skill-tag {
+            background: rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.4);
+            border-radius: 16px;
+            padding: 5px 12px;
+            color: #818cf8;
+            font-size: 12px;
+            font-weight: 500;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .terminal {
+            position: absolute;
+            width: 340px;
+            height: 120px;
+            background: #000;
+            border-radius: 8px;
+            bottom: 40px;
+            right: 40px;
+            padding: 12px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 12px;
+            color: #0f0;
+            overflow: hidden;
+            z-index: 20;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.5s ease;
+        }
+        .terminal-line {
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+        }
+        .typing {
+            animation: typing 1s steps(30, end);
+        }
+        .terminal-prompt {
+            color: #0f0;
+        }
+        .terminal-output {
+            color: #fff;
+        }
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 5;
+        }
+        .floating-icon {
+            position: absolute;
+            opacity: 0.15;
+            transform: rotate(0deg);
+            transition: all 0.3s ease;
+        }
+        .floating-icon:hover {
+            opacity: 0.3;
+            transform: rotate(10deg) scale(1.1);
+        }
+        
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: 30px 30px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+    <div class="banner">
+        <!-- Background Grid -->
+        <div class="grid-bg"></div>
+        
+        <!-- Floating Elements -->
+        <div class="floating-elements">
+            <div class="floating-icon" style="top: 80px; right: 80px; width: 60px; height: 60px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-blue-400 w-full h-full">
+                    <polyline points="16 18 22 12 16 6"></polyline>
+                    <polyline points="8 6 2 12 8 18"></polyline>
+                </svg>
+            </div>
+            <div class="floating-icon" style="top: 130px; left: 70px; width: 50px; height: 50px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-purple-400 w-full h-full">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <line x1="14.31" y1="8" x2="20.05" y2="17.94"></line>
+                    <line x1="9.69" y1="8" x2="21.17" y2="8"></line>
+                    <line x1="7.38" y1="12" x2="13.12" y2="2.06"></line>
+                    <line x1="9.69" y1="16" x2="3.95" y2="6.06"></line>
+                    <line x1="14.31" y1="16" x2="2.83" y2="16"></line>
+                    <line x1="16.62" y1="12" x2="10.88" y2="21.94"></line>
+                </svg>
+            </div>
+            <div class="floating-icon" style="bottom: 170px; right: 120px; width: 45px; height: 45px;">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-green-400 w-full h-full">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+            </div>
+        </div>
+        
+        <!-- Title Section -->
+        <div class="title-section">
+            <div class="title">Web Scraping Expert</div>
+            <div class="subtitle">Precise Code, Powerful Data Extraction</div>
+        </div>
+        
+        <!-- Code Editor -->
+        <div class="code-editor">
+            <div class="editor-header">
+                <div class="editor-title">
+                    <span>scraper.py</span>
+                </div>
+                <div class="editor-actions">
+                    <div class="editor-dot dot-red"></div>
+                    <div class="editor-dot dot-yellow"></div>
+                    <div class="editor-dot dot-green"></div>
+                </div>
+            </div>
+            <div class="editor-content" id="editor-content">
+                <div class="code-line">
+                    <div class="line-number">1</div>
+                    <span><span class="keyword">import</span> requests</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">2</div>
+                    <span><span class="keyword">from</span> bs4 <span class="keyword">import</span> BeautifulSoup</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">3</div>
+                    <span><span class="keyword">import</span> pandas <span class="keyword">as</span> pd</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">4</div>
+                    <span></span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">5</div>
+                    <span><span class="comment"># Define the target URL</span></span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">6</div>
+                    <span><span class="variable">URL</span> <span class="operator">=</span> <span class="string">'https://example.com/products'</span></span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">7</div>
+                    <span></span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">8</div>
+                    <span><span class="comment"># Custom headers to mimic browser</span></span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">9</div>
+                    <span><span class="variable">headers</span> <span class="operator">=</span> {</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">10</div>
+                    <span>    <span class="string">'User-Agent'</span>: <span class="string">'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'</span>,</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">11</div>
+                    <span>    <span class="string">'Accept-Language'</span>: <span class="string">'en-US,en;q=0.9'</span></span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">12</div>
+                    <span>}</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">13</div>
+                    <span></span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">14</div>
+                    <span><span class="decorator">@retry</span>(max_attempts<span class="operator">=</span><span class="variable">3</span>, delay<span class="operator">=</span><span class="variable">2</span>)</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">15</div>
+                    <span><span class="keyword">def</span> <span class="function">scrape_product_data</span>():</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">16</div>
+                    <span>    <span class="comment"># Send HTTP request</span></span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">17</div>
+                    <span>    <span class="variable">response</span> <span class="operator">=</span> requests<span class="method">.get</span>(<span class="variable">URL</span>, headers<span class="operator">=</span><span class="variable">headers</span>)</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">18</div>
+                    <span>    <span class="variable">response</span><span class="method">.raise_for_status</span>()</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">19</div>
+                    <span>    </span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">20</div>
+                    <span>    <span class="comment"># Parse HTML content</span></span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">21</div>
+                    <span>    <span class="variable">soup</span> <span class="operator">=</span> BeautifulSoup(<span class="variable">response</span><span class="method">.content</span>, <span class="string">'html.parser'</span>)</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">22</div>
+                    <span>    </span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">23</div>
+                    <span>    <span class="comment"># Extract product data</span></span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">24</div>
+                    <span>    <span class="variable">products</span> <span class="operator">=</span> []</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">25</div>
+                    <span>    <span class="variable">product_cards</span> <span class="operator">=</span> <span class="variable">soup</span><span class="method">.select</span>(<span class="string">'.product-card'</span>)</span>
+                </div>
+                <div class="code-line">
+                    <div class="line-number">26</div>
+                    <span>    </span>
+                </div>
+                <div class="cursor" id="cursor" style="top: 401px; left: 225px;"></div>
+            </div>
+        </div>
+        
+        <!-- Terminal -->
+        <div class="terminal" id="terminal">
+            <div class="terminal-line">
+                <span class="terminal-prompt">$ </span><span id="command" class="typing">python scraper.py</span>
+            </div>
+            <div class="terminal-line terminal-output" id="output1" style="display: none;">
+                [INFO] Connecting to https://example.com/products
+            </div>
+            <div class="terminal-line terminal-output" id="output2" style="display: none;">
+                [INFO] Found 42 product items
+            </div>
+            <div class="terminal-line terminal-output" id="output3" style="display: none;">
+                [INFO] Extracting data...
+            </div>
+            <div class="terminal-line terminal-output" id="output4" style="display: none;">
+                [SUCCESS] Data saved to products.csv (42 records)
+            </div>
+        </div>
+        
+        <!-- Skill Tags -->
+        <div class="skill-tags">
+            <div class="skill-tag" id="tag1">Python</div>
+            <div class="skill-tag" id="tag2">BeautifulSoup</div>
+            <div class="skill-tag" id="tag3">Selenium</div>
+            <div class="skill-tag" id="tag4">Scrapy</div>
+            <div class="skill-tag" id="tag5">Pandas</div>
+            <div class="skill-tag" id="tag6">API Integration</div>
+            <div class="skill-tag" id="tag7">Data Cleaning</div>
+            <div class="skill-tag" id="tag8">Regex</div>
+            <div class="skill-tag" id="tag9">Proxy Rotation</div>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animation for skill tags
+            const skillTags = document.querySelectorAll('.skill-tag');
+            skillTags.forEach((tag, index) => {
+                setTimeout(() => {
+                    tag.style.opacity = '1';
+                    tag.style.transform = 'translateY(0)';
+                }, 100 * index);
+            });
+            
+            // Animation for terminal
+            const terminal = document.getElementById('terminal');
+            setTimeout(() => {
+                terminal.style.opacity = '1';
+                terminal.style.transform = 'translateY(0)';
+                
+                // Show terminal output lines
+                setTimeout(() => {
+                    document.getElementById('output1').style.display = 'block';
+                    setTimeout(() => {
+                        document.getElementById('output2').style.display = 'block';
+                        setTimeout(() => {
+                            document.getElementById('output3').style.display = 'block';
+                            setTimeout(() => {
+                                document.getElementById('output4').style.display = 'block';
+                            }, 800);
+                        }, 800);
+                    }, 800);
+                }, 1500);
+            }, 1500);
+            
+            // Cursor animation
+            const cursor = document.getElementById('cursor');
+            let cursorPosition = 0;
+            const cursorPositions = [
+                { top: 401, left: 225 },
+                { top: 265, left: 480 },
+                { top: 316, left: 200 },
+                { top: 350, left: 350 },
+                { top: 401, left: 225 }
+            ];
+            
+            setInterval(() => {
+                cursorPosition = (cursorPosition + 1) % cursorPositions.length;
+                cursor.style.top = cursorPositions[cursorPosition].top + 'px';
+                cursor.style.left = cursorPositions[cursorPosition].left + 'px';
+            }, 3000);
+            
+            // Float icons animation
+            const floatingIcons = document.querySelectorAll('.floating-icon');
+            floatingIcons.forEach(icon => {
+                setInterval(() => {
+                    const xMove = (Math.random() - 0.5) * 10;
+                    const yMove = (Math.random() - 0.5) * 10;
+                    const rotation = Math.random() * 15;
+                    
+                    icon.style.transform = `translate(${xMove}px, ${yMove}px) rotate(${rotation}deg)`;
+                }, 3000);
+            });
+        });
+    </script>
+</body>
+</html> 

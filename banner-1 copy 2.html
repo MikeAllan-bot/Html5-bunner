@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & Machine Learning Engineer</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bodymovin/5.9.6/lottie.min.js"></script>
+    <style>
+        .banner {
+            width: 600px;
+            height: 600px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0e1138 0%, #0b3363 100%);
+        }
+        .lottie-container {
+            width: 300px;
+            height: 300px;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -70%);
+            z-index: 1;
+        }
+        .gradient-text {
+            background: linear-gradient(90deg, #64ffda, #4a8bff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 5px 15px;
+            font-size: 14px;
+            color: #64ffda;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .floating {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        .card-shine {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                rgba(255,255,255,0) 0%, 
+                rgba(255,255,255,0.1) 50%, 
+                rgba(255,255,255,0) 100%);
+            background-size: 200% 200%;
+            animation: shine 6s linear infinite;
+        }
+        @keyframes shine {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-900">
+    <div class="banner">
+        <div class="grid-bg"></div>
+        <div class="card-shine"></div>
+        <div class="badge">5+ Years Experience</div>
+        <div id="lottie-animation" class="lottie-container"></div>
+        <div class="absolute bottom-12 left-0 right-0 p-6 text-center z-10">
+            <h1 class="text-4xl font-bold mb-2 gradient-text">AI & ML Engineer</h1>
+            <p class="text-gray-300 text-lg mb-4">Building intelligent solutions for businesses worldwide</p>
+            <div class="flex justify-center space-x-4">
+                <div class="bg-opacity-20 bg-white px-3 py-1 rounded-full text-sm text-white flex items-center">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                    </svg>
+                    TensorFlow
+                </div>
+                <div class="bg-opacity-20 bg-white px-3 py-1 rounded-full text-sm text-white flex items-center">
+                    <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                    </svg>
+                    Python
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const animationData = {
+                "v":"5.7.1",
+                "fr":30,
+                "ip":0,
+                "op":90,
+                "w":800,
+                "h":600,
+                "nm":"AI Brain Animation",
+                "ddd":0,
+                "assets":[],
+                "layers":[
+                    {
+                        "ddd":0,
+                        "ind":1,
+                        "ty":4,
+                        "nm":"Brain Connections",
+                        "sr":1,
+                        "ks":{
+                            "o":{"a":0,"k":100,"ix":11},
+                            "r":{"a":0,"k":0,"ix":10},
+                            "p":{"a":0,"k":[400,300,0],"ix":2},
+                            "a":{"a":0,"k":[0,0,0],"ix":1},
+                            "s":{"a":0,"k":[100,100,100],"ix":6}
+                        },
+                        "ao":0,
+                        "shapes":[
+                            {
+                                "ty":"gr",
+                                "it":[
+                                    {"ty":"rc","d":1,"s":{"a":0,"k":[300,300],"ix":2},"p":{"a":0,"k":[0,0],"ix":3},"r":{"a":0,"k":150,"ix":4},"nm":"Rectangle Path 1","mn":"ADBE Vector Shape - Rect","hd":false},
+                                    {"ty":"st","c":{"a":0,"k":[0.4,0.847,0.855,1],"ix":3},"o":{"a":0,"k":100,"ix":4},"w":{"a":0,"k":2,"ix":5},"lc":2,"lj":1,"ml":4,"bm":0,"nm":"Stroke 1","mn":"ADBE Vector Graphic - Stroke","hd":false},
+                                    {"ty":"fl","c":{"a":0,"k":[0.2,0.2,0.8,0.1],"ix":4},"o":{"a":0,"k":10,"ix":5},"r":1,"bm":0,"nm":"Fill 1","mn":"ADBE Vector Graphic - Fill","hd":false},
+                                    {"ty":"tr","p":{"a":0,"k":[0,0],"ix":2},"a":{"a":0,"k":[0,0],"ix":1},"s":{"a":1,"k":[{"i":{"x":[0.667,0.667],"y":[1,1]},"o":{"x":[0.333,0.333],"y":[0,0]},"t":0,"s":[80,80]},{"i":{"x":[0.667,0.667],"y":[1,1]},"o":{"x":[0.333,0.333],"y":[0,0]},"t":45,"s":[100,100]},{"t":90,"s":[80,80]}],"ix":3},"r":{"a":0,"k":0,"ix":6},"o":{"a":0,"k":100,"ix":7},"sk":{"a":0,"k":0,"ix":4},"sa":{"a":0,"k":0,"ix":5},"nm":"Transform"}
+                                ],
+                                "nm":"Brain Circle","np":3,"cix":2,"bm":0,"ix":1,"mn":"ADBE Vector Group","hd":false
+                            },
+                            {
+                                "ty":"gr",
+                                "it":[
+                                    {"ty":"sr","sy":1,"d":1,"pt":{"a":0,"k":5,"ix":3},"p":{"a":0,"k":[0,0],"ix":4},"r":{"a":0,"k":0,"ix":5},"ir":{"a":0,"k":70,"ix":6},"is":{"a":0,"k":0,"ix":8},"or":{"a":0,"k":150,"ix":7},"os":{"a":0,"k":0,"ix":9},"ix":1,"nm":"Polystar Path 1","mn":"ADBE Vector Shape - Star","hd":false},
+                                    {"ty":"st","c":{"a":0,"k":[0.29,0.565,0.886,1],"ix":3},"o":{"a":0,"k":100,"ix":4},"w":{"a":0,"k":2,"ix":5},"lc":2,"lj":1,"ml":4,"bm":0,"nm":"Stroke 1","mn":"ADBE Vector Graphic - Stroke","hd":false},
+                                    {"ty":"tr","p":{"a":0,"k":[0,0],"ix":2},"a":{"a":0,"k":[0,0],"ix":1},"s":{"a":0,"k":[100,100],"ix":3},"r":{"a":1,"k":[{"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]},"t":0,"s":[0]},{"t":90,"s":[360]}],"ix":6},"o":{"a":0,"k":70,"ix":7},"sk":{"a":0,"k":0,"ix":4},"sa":{"a":0,"k":0,"ix":5},"nm":"Transform"}
+                                ],
+                                "nm":"Connection Lines","np":2,"cix":2,"bm":0,"ix":2,"mn":"ADBE Vector Group","hd":false
+                            },
+                            {
+                                "ty":"gr",
+                                "it":[
+                                    {"ty":"sr","sy":1,"d":1,"pt":{"a":0,"k":6,"ix":3},"p":{"a":0,"k":[0,0],"ix":4},"r":{"a":0,"k":0,"ix":5},"ir":{"a":0,"k":40,"ix":6},"is":{"a":0,"k":0,"ix":8},"or":{"a":0,"k":80,"ix":7},"os":{"a":0,"k":0,"ix":9},"ix":1,"nm":"Polystar Path 1","mn":"ADBE Vector Shape - Star","hd":false},
+                                    {"ty":"st","c":{"a":0,"k":[0.4,0.847,0.855,1],"ix":3},"o":{"a":0,"k":100,"ix":4},"w":{"a":0,"k":2,"ix":5},"lc":2,"lj":1,"ml":4,"bm":0,"nm":"Stroke 1","mn":"ADBE Vector Graphic - Stroke","hd":false},
+                                    {"ty":"tr","p":{"a":0,"k":[0,0],"ix":2},"a":{"a":0,"k":[0,0],"ix":1},"s":{"a":0,"k":[100,100],"ix":3},"r":{"a":1,"k":[{"i":{"x":[0.667],"y":[1]},"o":{"x":[0.333],"y":[0]},"t":0,"s":[0]},{"t":90,"s":[-360]}],"ix":6},"o":{"a":0,"k":50,"ix":7},"sk":{"a":0,"k":0,"ix":4},"sa":{"a":0,"k":0,"ix":5},"nm":"Transform"}
+                                ],
+                                "nm":"Inner Star","np":2,"cix":2,"bm":0,"ix":3,"mn":"ADBE Vector Group","hd":false
+                            }
+                        ],
+                        "ip":0,
+                        "op":90,
+                        "st":0,
+                        "bm":0
+                    }
+                ],
+                "markers":[]
+            };
+
+            lottie.loadAnimation({
+                container: document.getElementById('lottie-animation'),
+                renderer: 'svg',
+                loop: true,
+                autoplay: true,
+                animationData: animationData
+            });
+
+            // Add floating effect to elements
+            const floatingElements = document.querySelectorAll('.badge');
+            floatingElements.forEach((el, i) => {
+                el.classList.add('floating');
+                el.style.animationDelay = `${i * 0.5}s`;
+            });
+        });
+    </script>
+</body>
+</html> 

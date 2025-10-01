@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Editing Gig Banner</title>
+    <link rel="stylesheet" href="banner-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+</head>
+<body>
+    <div class="banner-container">
+        <div class="banner video-editing">
+            <div class="video-elements">
+                <div class="video-frames">
+                    <div class="frame frame-1">
+                        <div class="frame-overlay"></div>
+                        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d" alt="Video Frame">
+                    </div>
+                    <div class="frame frame-2">
+                        <div class="frame-overlay"></div>
+                        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d" alt="Video Frame">
+                    </div>
+                    <div class="frame frame-3">
+                        <div class="frame-overlay"></div>
+                        <img src="https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d" alt="Video Frame">
+                    </div>
+                </div>
+                <div class="timeline">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-progress"></div>
+                </div>
+            </div>
+            <div class="banner-content video-content">
+                <div class="video-tag">CINEMATIC • MOTION • VFX</div>
+                <h1>Professional Video Editing</h1>
+                <p>Transform raw footage into cinematic masterpieces</p>
+                <div class="video-tools">
+                    <div class="tool">
+                        <svg class="tool-icon" viewBox="0 0 24 24">
+                            <path d="M12 3L20 7V17L12 21L4 17V7L12 3Z" fill="#e74c3c"/>
+                        </svg>
+                        After Effects
+                    </div>
+                    <div class="tool">
+                        <svg class="tool-icon" viewBox="0 0 24 24">
+                            <path d="M4 4H20V20H4V4Z" fill="#e74c3c"/>
+                        </svg>
+                        Premiere Pro
+                    </div>
+                    <div class="tool">
+                        <svg class="tool-icon" viewBox="0 0 24 24">
+                            <path d="M12 2L22 7V17L12 22L2 17V7L12 2Z" fill="#e74c3c"/>
+                        </svg>
+                        DaVinci Resolve
+                    </div>
+                </div>
+                <div class="cta-button video-cta">
+                    Starting at $45
+                    <svg class="play-icon" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z" fill="white"/>
+                    </svg>
+                </div>
+            </div>
+            <div id="lottie-animation"></div>
+            <div class="video-controls">
+                <div class="control-btn rewind"></div>
+                <div class="control-btn play"></div>
+                <div class="control-btn forward"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        lottie.loadAnimation({
+            container: document.getElementById('lottie-animation'),
+            renderer: 'svg',
+            loop: true,
+            autoplay: true,
+            path: 'https://assets5.lottiefiles.com/packages/lf20_qm8eqzse.json'
+        });
+    </script>
+</body>
+</html> 

@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & ML Engineer - Code Theme</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <style>
+        .banner {
+            width: 600px;
+            height: 600px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 8px;
+            background-color: #0F172A;
+            font-family: 'Courier New', monospace;
+        }
+        .terminal {
+            background-color: #1E293B;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .terminal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .terminal-button {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+        .red { background-color: #FF5F56; }
+        .yellow { background-color: #FFBD2E; }
+        .green { background-color: #27C93F; }
+        
+        .code-editor {
+            background-color: #1F2937;
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .code-line {
+            display: flex;
+            margin-bottom: 4px;
+        }
+        .line-number {
+            color: #6B7280;
+            margin-right: 12px;
+            min-width: 20px;
+            text-align: right;
+        }
+        .typing-animation {
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 2px solid #48BB78;
+            width: 0;
+            animation: typing 3s steps(30, end) forwards, blink 0.75s step-end infinite;
+        }
+        @keyframes typing {
+            from { width: 0 }
+            to { width: 100% }
+        }
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #48BB78; }
+        }
+        .keyword { color: #C026D3; }
+        .function { color: #3B82F6; }
+        .string { color: #10B981; }
+        .comment { color: #6B7280; }
+        .number { color: #F59E0B; }
+        
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2em;
+            background-color: #48BB78;
+            animation: blink 0.75s step-end infinite;
+            vertical-align: text-bottom;
+        }
+        
+        .prompt {
+            color: #10B981;
+            margin-right: 8px;
+        }
+        
+        .command-result {
+            color: #CBD5E1;
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+        
+        .status-box {
+            padding: 8px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            margin-top: 8px;
+            background-color: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: #10B981;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border-radius: 0.25rem;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .header-dots {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            display: flex;
+            padding: 16px;
+            justify-content: space-between;
+        }
+        
+        .header-dot {
+            width: 4px;
+            height: 4px;
+            background-color: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+        }
+        
+        .profile {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+            padding: 0.5rem 1rem;
+            background-color: rgba(255, 255, 255, 0.05);
+            border-radius: 8px;
+        }
+        
+        .profile-image {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            margin-right: 1rem;
+            object-fit: cover;
+            border: 2px solid #10B981;
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-900">
+    <div class="banner">
+        <div class="header-dots">
+            <div class="header-dot"></div>
+            <div class="header-dot"></div>
+            <div class="header-dot"></div>
+            <div class="header-dot"></div>
+            <div class="header-dot"></div>
+            <div class="header-dot"></div>
+            <div class="header-dot"></div>
+            <div class="header-dot"></div>
+            <div class="header-dot"></div>
+            <div class="header-dot"></div>
+        </div>
+        
+        <h1 class="text-center text-white text-2xl font-bold mt-6 mb-2">AI & ML Engineer</h1>
+        <p class="text-center text-gray-400 text-sm mb-4">5+ Years of Experience | Python | TensorFlow | scikit-learn</p>
+        
+        <div class="profile mx-4">
+            <img src="https://images.unsplash.com/photo-1623282033815-40b05d96c903?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=100&q=80" alt="Profile" class="profile-image">
+            <div>
+                <h3 class="text-white font-semibold">ML Specialist</h3>
+                <p class="text-gray-400 text-xs">Building intelligent solutions</p>
+            </div>
+        </div>
+        
+        <div class="terminal">
+            <div class="terminal-header">
+                <div class="terminal-button red"></div>
+                <div class="terminal-button yellow"></div>
+                <div class="terminal-button green"></div>
+                <span class="ml-2 text-gray-400 text-xs">bash ~ Terminal</span>
+            </div>
+            
+            <div class="terminal-content">
+                <div class="flex mb-3">
+                    <span class="prompt">$</span>
+                    <span class="text-white typing-animation" style="animation-delay: 0s;">python --version</span>
+                </div>
+                <div class="command-result">Python 3.9.7</div>
+                
+                <div class="flex mb-3">
+                    <span class="prompt">$</span>
+                    <span class="text-white typing-animation" style="animation-delay: 3s;">pip list | grep tensorflow</span>
+                </div>
+                <div class="command-result">tensorflow         2.8.0</div>
+                <div class="command-result">tensorflow-io      0.23.1</div>
+                
+                <div class="flex mb-3">
+                    <span class="prompt">$</span>
+                    <span class="text-white typing-animation" style="animation-delay: 6s;">python train_model.py</span>
+                </div>
+                <div class="command-result">Loading training data...</div>
+                <div class="command-result">Building model architecture...</div>
+                <div class="command-result">Training model... [====================] 100%</div>
+                <div class="command-result">Model accuracy: 97.5%</div>
+                
+                <div class="status-box">
+                    Success! AI model has been deployed to production.
+                </div>
+            </div>
+        </div>
+        
+        <div class="code-editor">
+            <div class="terminal-header">
+                <div class="terminal-button red"></div>
+                <div class="terminal-button yellow"></div>
+                <div class="terminal-button green"></div>
+                <span class="ml-2 text-gray-400 text-xs">model.py</span>
+            </div>
+            
+            <div class="code-content">
+                <div class="code-line">
+                    <span class="line-number">1</span>
+                    <span class="text-gray-200"><span class="keyword">import</span> tensorflow <span class="keyword">as</span> tf</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">2</span>
+                    <span class="text-gray-200"><span class="keyword">import</span> numpy <span class="keyword">as</span> np</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">3</span>
+                    <span class="text-gray-200"></span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">4</span>
+                    <span class="text-gray-200"><span class="keyword">def</span> <span class="function">build_recommendation_model</span>(input_shape, embedding_dim=<span class="number">64</span>):</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">5</span>
+                    <span class="text-gray-200">    <span class="comment"># Build an AI-driven recommendation engine</span></span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">6</span>
+                    <span class="text-gray-200">    model = tf.keras.Sequential([</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">7</span>
+                    <span class="text-gray-200">        tf.keras.layers.Input(shape=input_shape),</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">8</span>
+                    <span class="text-gray-200">        tf.keras.layers.Dense(<span class="number">128</span>, activation=<span class="string">'relu'</span>),</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">9</span>
+                    <span class="text-gray-200">        tf.keras.layers.Dropout(<span class="number">0.3</span>),</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">10</span>
+                    <span class="text-gray-200">        tf.keras.layers.Dense(<span class="number">64</span>, activation=<span class="string">'relu'</span>),</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">11</span>
+                    <span class="text-gray-200">        tf.keras.layers.Dense(<span class="number">1</span>, activation=<span class="string">'sigmoid'</span>)</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">12</span>
+                    <span class="text-gray-200">    ])</span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">13</span>
+                    <span class="text-gray-200">    </span>
+                </div>
+                <div class="code-line">
+                    <span class="line-number">14</span>
+                    <span class="text-gray-200">    <span class="keyword">return</span> model <span class="cursor"></span></span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="mx-4 mt-2 mb-4">
+            <div class="flex flex-wrap">
+                <div class="badge bg-purple-900 text-purple-200">Machine Learning</div>
+                <div class="badge bg-blue-900 text-blue-200">Deep Learning</div>
+                <div class="badge bg-green-900 text-green-200">NLP</div>
+                <div class="badge bg-yellow-900 text-yellow-200">Computer Vision</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 

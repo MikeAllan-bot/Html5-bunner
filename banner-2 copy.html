@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI & ML Engineer - Data Visualization</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/particlesjs/2.2.3/particles.min.js"></script>
+    <style>
+        .banner {
+            width: 600px;
+            height: 600px;
+            overflow: hidden;
+            position: relative;
+            border-radius: 8px;
+            background: #111827;
+        }
+        #particles-js {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+        }
+        .content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        .chart-container {
+            width: 80%;
+            height: 200px;
+            margin: 20px auto;
+            position: relative;
+        }
+        .chart-bar {
+            position: absolute;
+            bottom: 0;
+            width: 8%;
+            background: linear-gradient(to top, #4f46e5, #8b5cf6);
+            border-radius: 4px 4px 0 0;
+            transition: height 1s ease;
+        }
+        .glow {
+            filter: drop-shadow(0 0 8px rgba(79, 70, 229, 0.6));
+        }
+        .typing {
+            border-right: 2px solid #8b5cf6;
+            white-space: nowrap;
+            overflow: hidden;
+            animation: typing 4s steps(40) infinite, blink 0.5s step-end infinite alternate;
+        }
+        @keyframes typing {
+            0% { width: 0 }
+            50% { width: 100% }
+            90% { width: 100% }
+            100% { width: 0 }
+        }
+        @keyframes blink {
+            50% { border-color: transparent }
+        }
+        .data-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 10px;
+        }
+        .pulse {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen bg-gray-900">
+    <div class="banner">
+        <div id="particles-js"></div>
+        <div class="content">
+            <div class="absolute top-6 left-0 right-0 text-center">
+                <h2 class="text-indigo-300 text-lg font-light tracking-wider">SPECIALIZING IN</h2>
+                <div class="h-8 flex justify-center items-center mt-2">
+                    <p class="typing text-xl font-bold text-white overflow-hidden h-8 mx-auto text-center">Predictive Models & NLP Systems</p>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <!-- Chart bars will be created by JS -->
+            </div>
+            
+            <div class="mt-4 mb-2 text-center">
+                <h1 class="text-4xl font-bold text-white mb-2">AI & ML <span class="text-indigo-400">Engineer</span></h1>
+                <p class="text-gray-300 text-sm mb-4">Transforming Data into Actionable Insights</p>
+            </div>
+            
+            <div class="flex justify-center items-center mt-4">
+                <div class="data-icon pulse">
+                    <svg class="w-5 h-5 text-indigo-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"></path>
+                        <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"></path>
+                    </svg>
+                </div>
+                <div class="data-icon pulse" style="animation-delay: 0.5s">
+                    <svg class="w-5 h-5 text-indigo-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+                <div class="data-icon pulse" style="animation-delay: 1s">
+                    <svg class="w-5 h-5 text-indigo-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M7 2a1 1 0 00-.707 1.707L7 4.414v3.758a1 1 0 01-.293.707l-4 4C.817 14.769 2.156 18 4.828 18h10.343c2.673 0 4.012-3.231 2.122-5.121l-4-4A1 1 0 0113 8.172V4.414l.707-.707A1 1 0 0013 2H7zm2 6.172V4h2v4.172a3 3 0 00.879 2.12l1.027 1.028a4 4 0 00-2.171.102l-.47.156a4 4 0 01-2.53 0l-.563-.187a1.993 1.993 0 00-.114-.035l1.063-1.063A3 3 0 009 8.172z" clip-rule="evenodd"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="absolute bottom-8 left-0 right-0 flex justify-center">
+                <div class="bg-opacity-20 bg-white px-4 py-2 rounded-full text-sm text-white flex items-center glow">
+                    <svg class="w-4 h-4 mr-2 text-indigo-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                        <path fill-rule="evenodd" d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" clip-rule="evenodd"></path>
+                        <path d="M2 13.692V16a2 2 0 002 2h12a2 2 0 002-2v-2.308A24.974 24.974 0 0110 15c-2.796 0-5.487-.46-8-1.308z"></path>
+                    </svg>
+                    5+ Years Experience
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize particles.js
+            Particles.init({
+                selector: '#particles-js',
+                maxParticles: 80,
+                connectParticles: true,
+                color: '#8b5cf6',
+                responsive: [
+                    {
+                        breakpoint: 768,
+                        options: {
+                            maxParticles: 40
+                        }
+                    }
+                ]
+            });
+            
+            // Create animated chart bars
+            const chartContainer = document.querySelector('.chart-container');
+            const barCount = 10;
+            
+            for (let i = 0; i < barCount; i++) {
+                const bar = document.createElement('div');
+                bar.className = 'chart-bar';
+                bar.style.left = `${i * 10 + 5}%`;
+                
+                // Random initial height between 10-30%
+                const initialHeight = Math.floor(Math.random() * 20) + 10 + '%';
+                bar.style.height = initialHeight;
+                
+                chartContainer.appendChild(bar);
+            }
+            
+            // Animate chart bars
+            const bars = document.querySelectorAll('.chart-bar');
+            
+            function animateBars() {
+                bars.forEach(bar => {
+                    // Random height between 30-90%
+                    const height = Math.floor(Math.random() * 60) + 30 + '%';
+                    bar.style.height = height;
+                });
+                
+                // Repeat animation
+                setTimeout(animateBars, 2000);
+            }
+            
+            // Start animation
+            animateBars();
+        });
+    </script>
+</body>
+</html> 

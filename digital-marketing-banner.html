@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Marketing Gig Banner</title>
+    <link rel="stylesheet" href="banner-style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+</head>
+<body>
+    <div class="banner-container">
+        <div class="banner digital-marketing">
+            <div class="marketing-elements">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number">250%</div>
+                        <div class="stat-label">ROI Increase</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">10K+</div>
+                        <div class="stat-label">Leads Generated</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">95%</div>
+                        <div class="stat-label">Client Satisfaction</div>
+                    </div>
+                </div>
+                <div class="graph-container">
+                    <div class="graph-bar" style="height: 40%"></div>
+                    <div class="graph-bar" style="height: 60%"></div>
+                    <div class="graph-bar" style="height: 80%"></div>
+                    <div class="graph-bar active" style="height: 100%"></div>
+                </div>
+            </div>
+            <div class="banner-content marketing-content">
+                <div class="marketing-tag">SEO • PPC • SOCIAL MEDIA</div>
+                <h1>Digital Marketing Expert</h1>
+                <p>Drive growth with data-driven strategies</p>
+                <div class="marketing-platforms">
+                    <div class="platform">
+                        <svg class="platform-icon google" viewBox="0 0 24 24">
+                            <!-- Google icon path -->
+                        </svg>
+                        Google Ads
+                    </div>
+                    <div class="platform">
+                        <svg class="platform-icon meta" viewBox="0 0 24 24">
+                            <!-- Meta icon path -->
+                        </svg>
+                        Meta Ads
+                    </div>
+                    <div class="platform">
+                        <svg class="platform-icon linkedin" viewBox="0 0 24 24">
+                            <!-- LinkedIn icon path -->
+                        </svg>
+                        LinkedIn Ads
+                    </div>
+                </div>
+                <div class="cta-button marketing-cta">
+                    Starting at $50
+                    <svg class="chart-icon" width="24" height="24" viewBox="0 0 24 24">
+                        <path d="M21 21H3V3" stroke="white" stroke-width="2"/>
+                        <path d="M21 9L13 17L9 13L3 19" stroke="white" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+            <div id="lottie-animation"></div>
+            <div class="data-points">
+                <div class="data-point"></div>
+                <div class="data-point"></div>
+                <div class="data-point"></div>
+            </div>
+        </div>
+    </div>
+    <script>
+        lottie.loadAnimation({
+            container: document.getElementById('lottie-animation'),
+            renderer: 'svg',
+            loop: true,
+            autoplay: true,
+            path: 'https://assets8.lottiefiles.com/private_files/lf30_p1qhsqwe.json'
+        });
+    </script>
+</body>
+</html> 

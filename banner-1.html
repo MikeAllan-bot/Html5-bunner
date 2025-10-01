@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Scraping & Data Extraction Specialist</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <style>
+        body {
+            background-color: #f3f4f6;
+            font-family: 'Arial', sans-serif;
+        }
+        .banner {
+            width: 600px;
+            height: 600px;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: 40px 40px;
+            background-image: linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+                              linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+            z-index: 1;
+        }
+        .title-section {
+            position: absolute;
+            top: 40px;
+            left: 40px;
+            z-index: 10;
+        }
+        .title {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+            margin-bottom: 5px;
+        }
+        .subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+        }
+        .web-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+        }
+        .page-element {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            padding: 12px;
+            font-size: 14px;
+            color: #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform-origin: center;
+        }
+        .data-node {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #3b82f6;
+            box-shadow: 0 0 10px rgba(59, 130, 246, 0.5);
+            z-index: 2;
+            opacity: 0;
+        }
+        .data-stream {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, rgba(59, 130, 246, 0.2), rgba(59, 130, 246, 0.8));
+            transform-origin: left center;
+            z-index: 2;
+            opacity: 0;
+        }
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        .data-container {
+            position: absolute;
+            width: 280px;
+            height: 330px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 10px;
+            right: 40px;
+            top: 50%;
+            transform: translateY(-50%);
+            overflow: hidden;
+            z-index: 10;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        }
+        .data-header {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid rgba(59, 130, 246, 0.3);
+        }
+        .data-title {
+            color: white;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        .data-body {
+            padding: 15px;
+            height: calc(100% - 60px);
+            overflow-y: auto;
+        }
+        .data-row {
+            padding: 10px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.05);
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+        }
+        .data-label {
+            color: #94a3b8;
+            font-size: 11px;
+            margin-bottom: 3px;
+        }
+        .data-value {
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .node-badge {
+            position: absolute;
+            bottom: 40px;
+            left: 40px;
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            border-radius: 20px;
+            padding: 8px 16px;
+            display: flex;
+            align-items: center;
+            z-index: 10;
+        }
+        .badge-icon {
+            width: 20px;
+            height: 20px;
+            background: #3b82f6;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 8px;
+        }
+        .badge-text {
+            color: #60a5fa;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .skill-tags {
+            position: absolute;
+            top: 40px;
+            right: 40px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-end;
+            width: 250px;
+            z-index: 20;
+        }
+        .skill-tag {
+            background: rgba(30, 58, 138, 0.7);
+            border-radius: 16px;
+            padding: 5px 10px;
+            color: #93c5fd;
+            font-size: 11px;
+            font-weight: 500;
+            margin: 0 0 6px 6px;
+            opacity: 0;
+            transform: translateY(-10px);
+        }
+        .visualization {
+            position: absolute;
+            bottom: 30px;
+            right: 40px;
+            z-index: 10;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.2); opacity: 0.8; }
+        }
+        
+        /* Animations */
+        .fade-in {
+            animation: fadeIn 0.5s forwards;
+        }
+        .slide-in {
+            animation: slideIn 0.5s forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen">
+    <div class="banner">
+        <!-- Background Grid -->
+        <div class="grid-bg"></div>
+        
+        <!-- Title Section -->
+        <div class="title-section">
+            <div class="title">Web Scraping</div>
+            <div class="subtitle">Automated Data Extraction & Analysis</div>
+        </div>
+        
+        <!-- Web Elements -->
+        <div class="web-elements">
+            <div class="page-element" style="top: 120px; left: 40px; width: 200px; height: 80px;">
+                <div style="font-weight: bold; margin-bottom: 5px;">Product Information</div>
+                <div style="font-size: 12px; color: #cbd5e1;">ID: PRD-1234<br>Price: $89.99</div>
+            </div>
+            
+            <div class="page-element" style="top: 220px; left: 60px; width: 180px; height: 100px;">
+                <div style="font-weight: bold; margin-bottom: 5px;">Customer Reviews</div>
+                <div style="font-size: 12px; color: #cbd5e1;">
+                    Rating: ★★★★☆<br>
+                    Reviews: 128<br>
+                    Recommended: 92%
+                </div>
+            </div>
+            
+            <div class="page-element" style="top: 340px; left: 40px; width: 220px; height: 90px;">
+                <div style="font-weight: bold; margin-bottom: 5px;">Stock Information</div>
+                <div style="font-size: 12px; color: #cbd5e1;">
+                    In Stock: Yes<br>
+                    Quantity: 42<br>
+                    Shipping: Next Day
+                </div>
+            </div>
+        </div>
+        
+        <!-- Data Nodes and Streams -->
+        <div class="data-node" style="top: 160px; left: 250px;"></div>
+        <div class="data-node" style="top: 270px; left: 250px;"></div>
+        <div class="data-node" style="top: 385px; left: 270px;"></div>
+        
+        <div class="data-stream" style="top: 160px; left: 250px; width: 150px; transform: rotate(0deg);"></div>
+        <div class="data-stream" style="top: 270px; left: 250px; width: 140px; transform: rotate(0deg);"></div>
+        <div class="data-stream" style="top: 385px; left: 270px; width: 120px; transform: rotate(0deg);"></div>
+        
+        <!-- Data Container -->
+        <div class="data-container">
+            <div class="data-header">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                </svg>
+                <div class="data-title">Extracted Data</div>
+            </div>
+            <div class="data-body">
+                <div class="data-row" id="row1">
+                    <div class="data-label">Product ID</div>
+                    <div class="data-value">PRD-1234</div>
+                </div>
+                <div class="data-row" id="row2">
+                    <div class="data-label">Price</div>
+                    <div class="data-value">$89.99</div>
+                </div>
+                <div class="data-row" id="row3">
+                    <div class="data-label">Rating</div>
+                    <div class="data-value">4.0 / 5.0</div>
+                </div>
+                <div class="data-row" id="row4">
+                    <div class="data-label">Review Count</div>
+                    <div class="data-value">128</div>
+                </div>
+                <div class="data-row" id="row5">
+                    <div class="data-label">Recommendation Rate</div>
+                    <div class="data-value">92%</div>
+                </div>
+                <div class="data-row" id="row6">
+                    <div class="data-label">Stock Status</div>
+                    <div class="data-value">In Stock</div>
+                </div>
+                <div class="data-row" id="row7">
+                    <div class="data-label">Quantity Available</div>
+                    <div class="data-value">42 units</div>
+                </div>
+                <div class="data-row" id="row8">
+                    <div class="data-label">Shipping</div>
+                    <div class="data-value">Next Day Delivery</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Node Badge -->
+        <div class="node-badge">
+            <div class="badge-icon">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-3.5 w-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                </svg>
+            </div>
+            <div class="badge-text">Data Extraction Engine</div>
+        </div>
+        
+        <!-- Skill Tags -->
+        <div class="skill-tags">
+            <div class="skill-tag" id="tag1">Python</div>
+            <div class="skill-tag" id="tag2">Beautiful Soup</div>
+            <div class="skill-tag" id="tag3">Selenium</div>
+            <div class="skill-tag" id="tag4">Scrapy</div>
+            <div class="skill-tag" id="tag5">Pandas</div>
+            <div class="skill-tag" id="tag6">API Integration</div>
+            <div class="skill-tag" id="tag7">Regular Expressions</div>
+        </div>
+        
+        <!-- D3.js Visualization -->
+        <div class="visualization">
+            <svg id="data-viz" width="200" height="120"></svg>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate page elements
+            const elements = document.querySelectorAll('.page-element');
+            elements.forEach((element, index) => {
+                setTimeout(() => {
+                    element.style.opacity = 1;
+                    element.style.transform = 'scale(1)';
+                }, 300 * (index + 1));
+            });
+            
+            // Animate data nodes and streams
+            const nodes = document.querySelectorAll('.data-node');
+            const streams = document.querySelectorAll('.data-stream');
+            
+            setTimeout(() => {
+                nodes.forEach((node, index) => {
+                    setTimeout(() => {
+                        node.style.opacity = 1;
+                        node.classList.add('pulse');
+                    }, 200 * index);
+                });
+                
+                streams.forEach((stream, index) => {
+                    setTimeout(() => {
+                        stream.style.opacity = 1;
+                    }, 300 * (index + 1));
+                });
+            }, 1500);
+            
+            // Animate data rows
+            const rows = document.querySelectorAll('.data-row');
+            setTimeout(() => {
+                rows.forEach((row, index) => {
+                    setTimeout(() => {
+                        row.style.opacity = 1;
+                        row.style.transform = 'translateY(0)';
+                    }, 150 * index);
+                });
+            }, 2000);
+            
+            // Animate skill tags
+            const tags = document.querySelectorAll('.skill-tag');
+            setTimeout(() => {
+                tags.forEach((tag, index) => {
+                    setTimeout(() => {
+                        tag.style.opacity = 1;
+                        tag.style.transform = 'translateY(0)';
+                    }, 150 * index);
+                });
+            }, 1000);
+            
+            // Create D3.js visualization
+            const svg = d3.select("#data-viz");
+            const width = +svg.attr("width");
+            const height = +svg.attr("height");
+            
+            // Create sample data
+            const data = [18, 42, 32, 50, 35, 22, 38, 48];
+            
+            // Create scales
+            const xScale = d3.scaleBand()
+                .domain(d3.range(data.length))
+                .range([0, width])
+                .padding(0.2);
+                
+            const yScale = d3.scaleLinear()
+                .domain([0, d3.max(data)])
+                .range([height, 0]);
+            
+            // Create and animate bars
+            setTimeout(() => {
+                svg.selectAll("rect")
+                    .data(data)
+                    .enter()
+                    .append("rect")
+                    .attr("x", (d, i) => xScale(i))
+                    .attr("y", height)
+                    .attr("width", xScale.bandwidth())
+                    .attr("height", 0)
+                    .attr("fill", "#3b82f6")
+                    .attr("rx", 3)
+                    .transition()
+                    .duration(800)
+                    .delay((d, i) => i * 100)
+                    .attr("y", d => yScale(d))
+                    .attr("height", d => height - yScale(d));
+            }, 3000);
+        });
+    </script>
+</body>
+</html> 
